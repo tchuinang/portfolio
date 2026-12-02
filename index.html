@@ -161,6 +161,7 @@ p { margin: 0; }
 .cartes .proj { grid-column: span 2; }
 .cartes .proj:nth-child(-n+2) { grid-column: span 3; }
 .proj .suite { justify-self: start; font: 600 14px var(--f-mono); text-decoration: none; }
+.proj .suites { display: flex; flex-wrap: wrap; gap: 8px 22px; }
 .proj .suite:hover { text-decoration: underline; }
 .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 .proj { position: relative; min-width: 0; background: rgba(18,28,36,.85); border: 1px solid var(--line); border-radius: 16px; padding: 24px; display: grid; gap: 12px; align-content: start; transition: border-color .2s, transform .2s, box-shadow .2s; }
@@ -358,7 +359,7 @@ footer { text-align: center; font: 12.5px var(--f-mono); color: var(--muted); }
         <h3>Assistant IA de beauté</h3>
         <p>Un agent conversationnel qui pose des questions, estime le type de peau, puis propose une routine bio en quatre étapes, avec un score de compatibilité et une explication pour chaque produit.</p>
         <div class="chips"><span>Python</span><span>LangGraph</span><span>Gemini</span><span>MySQL</span><span>Streamlit</span></div>
-        <a class="suite" href="https://github.com/tchuinang/assistant-beaute" target="_blank" rel="noopener">Voir le code sur GitHub →</a>
+        <div class="suites"><a class="suite" href="https://assistant-beaute.streamlit.app" target="_blank" rel="noopener">Essayer la démo →</a><a class="suite" href="https://github.com/tchuinang/assistant-beaute" target="_blank" rel="noopener">Voir le code sur GitHub →</a></div>
       </article>
       <article class="proj">
         <figure class="cover"><svg viewBox="0 0 480 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration : une maquette de site transformée en page responsive">
@@ -489,7 +490,7 @@ const EN = {
   "Voir l'étude de cas →": "Read the case study →",
   "Assistant IA de beauté": "AI beauty assistant",
   "Un agent conversationnel qui pose des questions, estime le type de peau, puis propose une routine bio en quatre étapes, avec un score de compatibilité et une explication pour chaque produit.": "A conversational agent that asks questions, estimates the skin type, then suggests a four-step organic routine, with a compatibility score and an explanation for each product.",
-  "Voir le code sur GitHub →": "See the code on GitHub →",
+  "Essayer la démo →": "Try the demo →", "Voir le code sur GitHub →": "See the code on GitHub →",
   "5 sites livrés": "5 sites delivered", "En cours": "In progress",
   "Sites pro pour une agence web lyonnaise": "Business sites for a web agency in Lyon",
   "Sites vitrines et professionnels sous WordPress et Elementor, à partir des maquettes de l'agence : pages responsives et SEO on-page.":
