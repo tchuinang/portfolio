@@ -146,6 +146,16 @@ p { margin: 0; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
 .chips span { font: 500 12.5px var(--f-mono); padding: 5px 11px; border-radius: 8px; background: rgba(56,225,240,.07); border: 1px solid rgba(56,225,240,.22); color: var(--ink); }
 
+/* Images des projets */
+.shots { display: grid; grid-template-columns: 1.6fr .462fr 1.08fr; gap: 16px; margin: 32px 0 0; align-items: start; }
+.shots figure, .proj figure { margin: 0; min-width: 0; }
+.shots a { display: block; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; transition: border-color .2s; }
+.shots a:hover { border-color: var(--cyan); }
+.shots img { display: block; width: 100%; height: auto; }
+.shots figcaption { margin-top: 10px; color: var(--muted); font-size: 13.5px; line-height: 1.45; }
+.proj .cover { margin: -24px -24px 6px; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 15px 15px 0 0; border-bottom: 1px solid var(--line); background: var(--bg-2); }
+.proj .cover img, .proj .cover svg { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+
 /* Projets */
 .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 .proj { position: relative; min-width: 0; background: rgba(18,28,36,.85); border: 1px solid var(--line); border-radius: 16px; padding: 24px; display: grid; gap: 12px; align-content: start; transition: border-color .2s, transform .2s, box-shadow .2s; }
@@ -194,6 +204,8 @@ footer { text-align: center; font: 12.5px var(--f-mono); color: var(--muted); }
   .pipe { grid-template-columns: 1fr; }
   .arrow { transform: rotate(90deg); }
   .stats, .trio, .grid3 { grid-template-columns: 1fr; }
+  .shots { grid-template-columns: .462fr 1.08fr; }
+  .shots figure:first-child { grid-column: 1 / -1; }
   .links { display: none; }
   .wrap { gap: 72px; padding-block: 32px 56px; }
 }
@@ -262,7 +274,7 @@ footer { text-align: center; font: 12.5px var(--f-mono); color: var(--muted); }
 
   <section id="cas">
     <div class="head">
-      <span class="tag">étude de cas · en production</span>
+      <span class="tag">Facturo · étude de cas · en production</span>
       <h2>Du ticket de pesée à la facture, en quelques secondes</h2>
       <p>Dans une entreprise de logistique à Douala, chaque facture était saisie à la main à partir de tickets de pont-bascule en papier. J'ai conçu un outil web qui lit la photo de chaque ticket et prépare la facture automatiquement.</p>
     </div>
@@ -304,6 +316,11 @@ footer { text-align: center; font: 12.5px var(--f-mono); color: var(--muted); }
         <div class="files"><span>.docx</span><span>.pdf</span></div>
       </div>
     </div>
+    <div class="shots">
+      <figure><a href="images/facturo-bureau.webp" target="_blank" rel="noopener"><img src="images/facturo-bureau.webp" width="1600" height="1000" loading="lazy" alt="Facturo sur ordinateur : tableau des tickets lus, avec une valeur signalée à vérifier"></a><figcaption>L'outil signale les valeurs peu lisibles à vérifier.</figcaption></figure>
+      <figure><a href="images/facturo-mobile.webp" target="_blank" rel="noopener"><img src="images/facturo-mobile.webp" width="600" height="1298" loading="lazy" alt="Facturo sur téléphone : prise en photo des tickets"></a><figcaption>Sur téléphone</figcaption></figure>
+      <figure><a href="images/facturo-mises-en-page.webp" target="_blank" rel="noopener"><img src="images/facturo-mises-en-page.webp" width="1100" height="1019" loading="lazy" alt="Les six mises en page de facture proposées par Facturo"></a><figcaption>Six mises en page de facture au choix</figcaption></figure>
+    </div>
     <p class="note">Données d'exemple : les noms des clients et les montants restent confidentiels.</p>
 
     <div class="trio">
@@ -321,18 +338,29 @@ footer { text-align: center; font: 12.5px var(--f-mono); color: var(--muted); }
     </div>
     <div class="grid3">
       <article class="proj">
+        <figure class="cover"><svg viewBox="0 0 480 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration : une maquette de site transformée en page responsive">
+          <defs><linearGradient id="g1" x1="0" x2="1" y2="1"><stop stop-color="#38e1f0"/><stop offset="1" stop-color="#4ef0a2"/></linearGradient></defs>
+          <rect width="480" height="300" fill="#0f171e"/>
+          <rect x="44" y="40" width="300" height="290" rx="10" fill="#16222c" stroke="#2a3a46"/><path d="M44 64h300" stroke="#2a3a46"/>
+          <circle cx="58" cy="52" r="4" fill="#ff6b6b"/><circle cx="72" cy="52" r="4" fill="#ffc163"/><circle cx="86" cy="52" r="4" fill="#4ef0a2"/>
+          <rect x="64" y="84" width="260" height="92" rx="6" fill="url(#g1)" opacity=".85"/><rect x="82" y="104" width="120" height="12" rx="6" fill="#04121a"/><rect x="82" y="124" width="84" height="8" rx="4" fill="#04121a" opacity=".6"/><rect x="82" y="144" width="58" height="16" rx="8" fill="#04121a"/>
+          <g fill="#22323e"><rect x="64" y="192" width="78" height="70" rx="6"/><rect x="155" y="192" width="78" height="70" rx="6"/><rect x="246" y="192" width="78" height="70" rx="6"/></g>
+          <rect x="350" y="92" width="92" height="176" rx="14" fill="#16222c" stroke="#38e1f0" stroke-width="2"/><rect x="360" y="110" width="72" height="50" rx="5" fill="url(#g1)" opacity=".85"/><g fill="#2a3a46"><rect x="360" y="170" width="72" height="34" rx="5"/><rect x="360" y="212" width="72" height="34" rx="5"/></g>
+        </svg></figure>
         <span class="st ok">5 sites livrés</span>
         <h3>Sites pro pour une agence web lyonnaise</h3>
         <p>Sites vitrines et professionnels sous WordPress et Elementor, à partir des maquettes de l'agence : pages responsives et SEO on-page.</p>
         <div class="chips"><span>WordPress</span><span>Elementor</span><span>SEO</span></div>
       </article>
       <article class="proj">
+        <figure class="cover"><img src="images/lonely-joaillerie.webp" width="1000" height="625" loading="lazy" alt="Page d'accueil du site Lonely Joaillerie"></figure>
         <span class="st wip">En cours</span>
         <h3>Lonely Joaillerie</h3>
         <p>Le site d'une bijouterie sur WordPress.com : structure des pages, design et mise en valeur des produits.</p>
         <div class="chips"><span>WordPress.com</span><span>Web design</span></div>
       </article>
       <article class="proj">
+        <figure class="cover"><img src="images/moway.webp" width="1000" height="625" loading="lazy" alt="Boutique MOWAY : cartes produits avec commande sur WhatsApp"></figure>
         <span class="st wip">En cours</span>
         <h3>MOWAY</h3>
         <p>Une boutique en ligne construite de zéro : page d'accueil, cartes produits et composants réutilisables typés.</p>
@@ -413,7 +441,7 @@ const EN = {
   "pour préparer une facture avec mon outil IA": "to prepare one invoice with my AI tool",
   "WordPress &amp; Elementor livrés pour une agence web lyonnaise": "WordPress &amp; Elementor sites delivered for a web agency in Lyon",
   "en télétravail depuis janvier 2025": "fully remote since January 2025",
-  "étude de cas · en production": "case study · in production", "projets": "projects", "parcours": "experience", "compétences": "skills",
+  "Facturo · étude de cas · en production": "Facturo · case study · in production", "projets": "projects", "parcours": "experience", "compétences": "skills",
   "Du ticket de pesée à la facture, en quelques secondes": "From weighbridge ticket to invoice, in seconds",
   "Dans une entreprise de logistique à Douala, chaque facture était saisie à la main à partir de tickets de pont-bascule en papier. J'ai conçu un outil web qui lit la photo de chaque ticket et prépare la facture automatiquement.":
     "At a logistics company in Douala, every invoice was typed by hand from paper weighbridge tickets. I built a web tool that reads a photo of each ticket and prepares the invoice automatically.",
@@ -429,6 +457,8 @@ const EN = {
   "Une facture prend moins de 5 minutes au lieu d'environ 30, vérification comprise. Une personne relit toujours la facture avant l'envoi : l'outil assiste, il ne remplace pas.":
     "An invoice now takes under 5 minutes instead of about 30, checks included. A person still reviews every invoice before it goes out: the tool assists, it doesn't replace.",
   "API Claude (vision)": "Claude API (vision)", "Sorties structurées": "Structured outputs", "API Claude": "Claude API", "Agents IA": "AI agents", "API REST": "REST APIs",
+  "L'outil signale les valeurs peu lisibles à vérifier.": "The tool flags hard-to-read values for review.",
+  "Sur téléphone": "On a phone", "Six mises en page de facture au choix": "Six invoice layouts to choose from",
   "Sites web et front-end": "Websites and front-end",
   "5 sites livrés": "5 sites delivered", "En cours": "In progress",
   "Sites pro pour une agence web lyonnaise": "Business sites for a web agency in Lyon",
