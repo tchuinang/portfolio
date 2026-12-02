@@ -545,7 +545,10 @@ function setLang(l) {
   try { localStorage.setItem("lang", l); } catch (e) {}
 }
 document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
-try { if (localStorage.getItem("lang") === "en") setLang("en"); } catch (e) {}
+// Un lien en ?lang=en ou ?lang=fr impose la langue ; sinon, on reprend le dernier choix.
+let voulue = new URLSearchParams(location.search).get("lang");
+try { voulue = voulue || localStorage.getItem("lang"); } catch (e) {}
+if (voulue === "en") setLang("en");
 
 document.getElementById("copy-mail").addEventListener("click", function () {
   const btn = this, el = document.getElementById("mail");
