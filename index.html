@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Maiva Tchuinang · Dev web &amp; IA</title>
 <meta name="description" content="Portfolio de Maiva Tchuinang : sites WordPress, React et outils d'IA. Douala, disponible en télétravail.">
+<link rel="icon" type="image/png" href="images/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap">
@@ -45,8 +46,9 @@ p { margin: 0; }
 /* Barre de navigation */
 .nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: rgba(10,15,20,.78); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line);
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-.nav-in { max-width: 1040px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 12px; }
-.logo { font: 700 15px var(--f-mono); color: var(--ink); text-decoration: none; }
+.nav-in { max-width: 1040px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 9px; }
+.logo { display: flex; align-items: center; font: 700 16px var(--f-mono); color: var(--ink); text-decoration: none; }
+.logo img { width: 46px; height: 46px; margin-right: 12px; padding: 2px; border-radius: 50%; background: linear-gradient(135deg, var(--cyan), var(--green)); }
 .logo span { color: var(--green); }
 .links { display: flex; gap: 22px; }
 .links a { color: var(--muted); text-decoration: none; font: 500 14px var(--f-mono); }
@@ -228,7 +230,7 @@ footer { text-align: center; font: 12.5px var(--f-mono); color: var(--muted); }
 
 <nav class="nav">
   <div class="nav-in">
-    <a class="logo" href="#top">maiva<span>.dev</span></a>
+    <a class="logo" href="#top"><img src="images/logo.webp" width="192" height="192" alt="">maiva<span>.dev</span></a>
     <div class="nav-r">
       <div class="links">
         <a href="#projets">Projets</a>
