@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap">
 <style>
-/* Mise en page : colonne unique sur fond sombre quadrillé ; un terminal en ouverture ; l'étude de cas montre photo → JSON → facture comme un pipeline. Thème sombre assumé (une seule ambiance). */
+/* Thème sombre. Ordre : accueil, chiffres, projets (Facturo en premier), compétences, parcours, contact. */
 :root {
   color-scheme: dark;
   --bg: #0a0f14;
@@ -29,7 +29,7 @@
 * { box-sizing: border-box; }
 body { margin: 0; }
 img { max-width: 100%; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
 body {
   background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.65;
   background-image: radial-gradient(800px 600px at 0% 60%, rgba(78,240,162,.05), transparent 60%);
@@ -56,7 +56,7 @@ p { margin: 0; }
 .lang button { border: 0; background: transparent; color: var(--muted); font: 600 12px var(--f-mono); padding: 5px 11px; border-radius: 999px; cursor: pointer; }
 .lang button[aria-pressed="true"] { background: linear-gradient(90deg, var(--cyan), var(--green)); color: #04121a; }
 
-.wrap { position: relative; z-index: 1; max-width: 1040px; margin: 0 auto; padding-block: 48px 72px; display: grid; gap: 96px;
+.wrap { position: relative; z-index: 1; max-width: 1072px; margin: 0 auto; padding-block: 48px 72px; display: grid; gap: 80px;
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 
 /* Accueil */
@@ -68,17 +68,19 @@ p { margin: 0; }
 .band::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
   background: linear-gradient(90deg, rgba(10,15,20,.85) 0%, rgba(10,15,20,.45) 50%, transparent 100%); }
 .band-in { position: relative; z-index: 2; max-width: 1040px; margin: 0 auto; padding-block: 72px 96px;
-  display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: center; }
-.visual { position: relative; justify-self: center; width: min(330px, 100%); }
-.photo { aspect-ratio: 4 / 5; max-width: 100%; border-radius: 26px; padding: 3px;
-  background: linear-gradient(160deg, var(--cyan), var(--green) 55%, rgba(78,240,162,.1));
-  box-shadow: 0 0 70px -12px rgba(56,225,240,.45); }
-.photo img { width: 100%; height: 100%; object-fit: cover; object-position: 45% 25%; border-radius: 23px; display: block; }
-.visual .term { position: absolute; left: -56px; bottom: -34px; width: 270px; }
-.visual .term-body { font-size: 12.5px; padding: 12px 14px 14px; }
+  display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+.desk { position: relative; width: 100%; padding-bottom: 26px; }
+.laptop { position: relative; filter: drop-shadow(0 0 46px rgba(56,225,240,.22)); }
+.screen { margin: 0 6%; border: 9px solid #1b2832; border-bottom-width: 12px; border-radius: 16px 16px 0 0; background: var(--bg-2); overflow: hidden; }
+.code { margin: 0; padding: 16px 18px 34px; font: clamp(11.5px, 1.15vw, 14px)/1.8 var(--f-mono); color: var(--ink); white-space: pre; overflow: hidden; }
+.code .k { color: var(--cyan); } .code .s { color: var(--amber); } .code .n { color: var(--green); }
+.base { position: relative; height: 15px; border-radius: 3px 3px 14px 14px; background: linear-gradient(180deg, #3a4d5a, #1b2832); }
+.base::before { content: ""; position: absolute; left: 50%; top: 0; width: 76px; height: 6px; transform: translateX(-50%); border-radius: 0 0 8px 8px; background: #14202a; }
+.phone { position: absolute; right: 0; bottom: 0; width: 21%; border: 5px solid #1b2832; border-radius: 17px; overflow: hidden; box-shadow: 0 0 0 1px rgba(78,240,162,.55), 0 18px 34px -10px #000; }
+.phone img { display: block; width: 100%; height: auto; }
 .badge { display: inline-flex; align-items: center; gap: 8px; font: 500 13px var(--f-mono); color: var(--green); border: 1px solid rgba(78,240,162,.35); background: rgba(78,240,162,.08); padding: 6px 12px; border-radius: 999px; }
 .badge::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); }
-.hero h1 { font-size: clamp(42px, 7vw, 76px); font-weight: 700; letter-spacing: -.035em; margin-top: 20px; }
+.hero h1 { font-size: clamp(36px, 4.6vw, 60px); font-weight: 700; letter-spacing: -.035em; margin-top: 20px; }
 .grad { background: linear-gradient(90deg, var(--cyan), var(--green)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .hero .lead { font-size: clamp(17px, 2.2vw, 20px); color: var(--muted); margin-top: 18px; max-width: 40ch; }
 .hero .lead b { color: var(--ink); font-weight: 600; }
@@ -89,32 +91,32 @@ p { margin: 0; }
 .btn.ghost { border: 1px solid var(--line); color: var(--ink); background: rgba(18,28,36,.7); }
 .btn.ghost:hover { border-color: var(--cyan); }
 
-.term { min-width: 0; background: var(--bg-2); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: 0 30px 60px -30px rgba(0,0,0,.8), 0 0 0 1px rgba(56,225,240,.05); }
 .term-bar { display: flex; align-items: center; gap: 7px; padding: 10px 14px; border-bottom: 1px solid var(--line); background: var(--card); }
 .term-bar i { width: 11px; height: 11px; border-radius: 50%; background: #2a3a46; }
 .term-bar i:nth-child(1) { background: #ff6b6b; } .term-bar i:nth-child(2) { background: var(--amber); } .term-bar i:nth-child(3) { background: var(--green); }
 .term-bar span { margin-left: 8px; font: 12px var(--f-mono); color: var(--muted); }
-.term-body { padding: 16px 18px 18px; font: 13.5px/1.75 var(--f-mono); overflow-x: auto; }
-.term-body .p { color: var(--green); }
-.term-body .k { color: var(--cyan); }
-.term-body .s { color: var(--amber); }
-.term-body .c { color: var(--muted); }
-.term-photo { display: flex; align-items: center; gap: 14px; margin: 6px 0 10px; }
-.term-photo img { width: 64px; height: 64px; border-radius: 12px; object-fit: cover; object-position: 45% 30%; border: 1px solid var(--line); }
 .cursor { display: inline-block; width: 8px; height: 16px; background: var(--green); vertical-align: -3px; }
 
 /* Chiffres */
-.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-.stat { background: rgba(18,28,36,.8); border: 1px solid var(--line); border-radius: 14px; padding: 22px 24px; }
-.stat b { display: block; font: 700 36px var(--f-display); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
-.stat span { color: var(--muted); font-size: 14px; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; border-block: 1px solid var(--line); padding-block: 24px; }
+.stat b { display: block; font: 700 clamp(21px, 3.6vw, 36px)/1.2 var(--f-display); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.stat span { display: block; color: var(--muted); font-size: 14px; line-height: 1.4; margin-top: 4px; }
 
 /* Titres de section */
-.head { display: grid; gap: 12px; max-width: 64ch; margin-bottom: 32px; }
-.tag { font: 500 13px var(--f-mono); color: var(--cyan); }
-.tag::before { content: "// "; color: var(--muted); }
+.head { margin-bottom: 28px; }
 .head h2 { font-size: clamp(30px, 4.4vw, 44px); font-weight: 700; letter-spacing: -.025em; }
-.head p { color: var(--muted); }
+
+/* Facturo, projet principal */
+.une { background: rgba(18,28,36,.85); border: 1px solid rgba(56,225,240,.3); border-radius: 20px; padding: clamp(20px, 3.4vw, 34px); margin-bottom: 18px; }
+.une-t { display: grid; justify-items: start; gap: 12px; margin-bottom: 26px; }
+.une h3 { font-size: clamp(26px, 3.4vw, 34px); }
+.une-t p { font-size: 17px; color: var(--muted); }
+.une .chips { margin-top: 2px; }
+.une .step { background: var(--bg-2); }
+.une details { margin-top: 24px; border-top: 1px solid var(--line); padding-top: 18px; }
+.une summary { cursor: pointer; width: fit-content; font: 600 14px var(--f-mono); color: var(--cyan); }
+.une summary:hover { text-decoration: underline; }
+.une summary:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; border-radius: 6px; }
 
 /* Étude de cas : pipeline */
 .pipe { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 14px; align-items: stretch; }
@@ -138,10 +140,8 @@ p { margin: 0; }
 .arrow { display: grid; place-items: center; color: var(--cyan); }
 .arrow svg { width: 26px; height: 26px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 6px var(--glow)); }
 .note { margin-top: 14px; font: 12.5px var(--f-mono); color: var(--muted); }
-.trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 28px; }
-.trio div { border-top: 2px solid var(--line); padding-top: 14px; }
-.trio h3 { font-size: 18px; margin-bottom: 8px; }
-.trio h3 span { color: var(--cyan); }
+.trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 22px; }
+.trio h4 { font: 600 17px var(--f-display); margin: 0 0 6px; color: var(--green); }
 .trio p { color: var(--muted); font-size: 15px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
 .chips span { font: 500 12.5px var(--f-mono); padding: 5px 11px; border-radius: 8px; background: rgba(56,225,240,.07); border: 1px solid rgba(56,225,240,.22); color: var(--ink); }
@@ -157,16 +157,13 @@ p { margin: 0; }
 .proj .cover img, .proj .cover svg { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
 
 /* Projets */
-.grid3.cartes { grid-template-columns: repeat(6, 1fr); }
-.cartes .proj { grid-column: span 2; }
-.cartes .proj:nth-child(-n+2) { grid-column: span 3; }
-.proj .suite { justify-self: start; font: 600 14px var(--f-mono); text-decoration: none; }
+.cartes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.proj .suite { font: 600 14px var(--f-mono); text-decoration: none; }
 .proj .suites { display: flex; flex-wrap: wrap; gap: 8px 22px; }
 .proj .suite:hover { text-decoration: underline; }
-.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 .proj { position: relative; min-width: 0; background: rgba(18,28,36,.85); border: 1px solid var(--line); border-radius: 16px; padding: 24px; display: grid; gap: 12px; align-content: start; transition: border-color .2s, transform .2s, box-shadow .2s; }
 .proj:hover { border-color: rgba(56,225,240,.5); transform: translateY(-3px); box-shadow: 0 18px 40px -22px var(--glow), 0 0 0 1px rgba(56,225,240,.08); }
-.proj .st { justify-self: start; font: 600 11.5px var(--f-mono); padding: 4px 10px; border-radius: 999px; }
+.st { justify-self: start; font: 600 11.5px var(--f-mono); padding: 4px 10px; border-radius: 999px; }
 .st.ok { color: var(--green); background: rgba(78,240,162,.1); border: 1px solid rgba(78,240,162,.3); }
 .st.wip { color: var(--amber); background: rgba(255,193,99,.1); border: 1px solid rgba(255,193,99,.3); }
 .proj h3 { font-size: 20px; }
@@ -180,15 +177,13 @@ p { margin: 0; }
 .job::before { content: ""; position: absolute; left: -6px; top: 6px; width: 11px; height: 11px; border-radius: 50%; background: var(--bg); border: 2px solid var(--cyan); box-shadow: 0 0 10px var(--glow); }
 .job .when { font: 500 13px var(--f-mono); color: var(--cyan); }
 .job h3 { font-size: 19px; margin-top: 4px; }
-.job .where { color: var(--muted); font-size: 14px; margin-top: 2px; }
-.job ul { margin: 10px 0 0; padding-left: 18px; color: var(--muted); font-size: 15px; display: grid; gap: 4px; }
-.job li::marker { color: var(--green); }
+.job p { color: var(--muted); font-size: 15px; margin-top: 2px; }
 
 /* Compétences */
-.skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
-.skill { background: rgba(18,28,36,.85); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
-.skill h3 { font: 600 13px var(--f-mono); color: var(--green); margin-bottom: 12px; }
-.skill .chips { margin-top: 0; }
+.skills { margin: 0; }
+.skills > div { display: grid; grid-template-columns: 180px 1fr; align-items: center; gap: 10px 20px; padding: 16px 0; border-top: 1px solid var(--line); }
+.skills dt { font: 600 17px var(--f-display); }
+.skills dd { margin: 0; }
 
 /* Contact */
 .contact { position: relative; overflow: hidden; border: 1px solid rgba(56,225,240,.3); border-radius: 22px; padding: 44px clamp(20px, 5vw, 52px); background: linear-gradient(135deg, rgba(56,225,240,.10), rgba(78,240,162,.06) 60%, rgba(18,28,36,.9)); display: grid; gap: 16px; }
@@ -205,17 +200,20 @@ footer { text-align: center; font: 12.5px var(--f-mono); color: var(--muted); }
 @media (max-width: 860px) {
   .band-in { grid-template-columns: 1fr; gap: 40px; padding-block: 44px 56px; }
   .band::after { background: linear-gradient(180deg, rgba(10,15,20,.55) 0%, rgba(10,15,20,.75) 100%); }
-  .visual { width: min(300px, 100%); }
-  .visual .term { position: static; width: auto; margin: -36px 14px 0; }
+  .desk { max-width: 480px; margin-inline: auto; }
+  .hero h1 { font-size: clamp(34px, 10.5vw, 60px); }
+  .code .cursor { display: none; }
+  .code { font-size: clamp(10px, 2.9vw, 14px); padding: 12px 14px 24px; }
   .pipe { grid-template-columns: 1fr; }
   .arrow { transform: rotate(90deg); }
-  .stats, .trio, .grid3 { grid-template-columns: 1fr; }
-  .grid3.cartes { grid-template-columns: 1fr; }
-  .cartes .proj, .cartes .proj:nth-child(-n+2) { grid-column: auto; }
+  .trio, .cartes, .skills > div { grid-template-columns: 1fr; }
+  .trio { gap: 16px; }
+  .stats { gap: 12px; }
+  .stat span { font-size: 12.5px; }
   .shots { grid-template-columns: .462fr 1.08fr; }
   .shots figure:first-child { grid-column: 1 / -1; }
   .links { display: none; }
-  .wrap { gap: 72px; padding-block: 32px 56px; }
+  .wrap { gap: 60px; padding-block: 32px 56px; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .cursor { animation: blink 1.1s steps(1) infinite; }
@@ -233,10 +231,10 @@ footer { text-align: center; font: 12.5px var(--f-mono); color: var(--muted); }
     <a class="logo" href="#top">maiva<span>.dev</span></a>
     <div class="nav-r">
       <div class="links">
-        <a href="#cas" data-i18n="n1">Étude de cas</a>
-        <a href="#projets" data-i18n="n2">Projets</a>
-        <a href="#parcours" data-i18n="n3">Parcours</a>
-        <a href="#contact" data-i18n="n4">Contact</a>
+        <a href="#projets">Projets</a>
+        <a href="#competences">Compétences</a>
+        <a href="#parcours">Parcours</a>
+        <a href="#contact">Contact</a>
       </div>
       <div class="lang" role="group" aria-label="Langue / Language">
         <button type="button" id="lang-fr" data-lang="fr" aria-pressed="true">FR</button>
@@ -249,25 +247,30 @@ footer { text-align: center; font: 12.5px var(--f-mono); color: var(--muted); }
 <header class="band" id="top">
   <div class="band-in hero">
     <div>
-      <span class="badge">Disponible en télétravail</span>
+      <span class="badge">Disponible à distance</span>
       <h1>Maiva Tchuinang<br><span class="grad">Dev web &amp; IA</span></h1>
-      <p class="lead">Je crée des <b>sites WordPress</b> et des <b>outils d'IA</b> qui font gagner des heures aux équipes. Basé·e à Douala, je travaille à distance pour une agence web lyonnaise.</p>
+      <p class="lead">Je crée des <b>sites WordPress</b> et des <b>outils d'IA</b> qui font gagner du temps.</p>
       <div class="ctas">
-        <a class="btn primary" href="#contact">Me contacter</a>
-        <a class="btn ghost" href="#cas">Voir mon projet phare</a>
+        <a class="btn primary" href="#projets">Voir mes projets</a>
+        <a class="btn ghost" href="#contact">Me contacter</a>
       </div>
     </div>
-    <div class="visual">
-      <div class="photo"><img src="portrait.jpg" alt="Photo de Maiva Tchuinang"></div>
-      <div class="term" aria-label="Présentation façon terminal">
-        <div class="term-bar"><i></i><i></i><i></i><span>~/maiva</span></div>
-        <div class="term-body">
-          <div><span class="p">$</span> cat stack.txt</div>
-          <div><span class="s">WordPress</span> · <span class="s">React</span> · <span class="s">Python</span> · <span class="s">API Claude</span></div>
-          <div style="margin-top:6px"><span class="p">$</span> statut</div>
-          <div><span class="c">→</span> à l'écoute d'un poste ou de missions freelance <span class="cursor"></span></div>
+    <div class="desk" role="img" aria-label="Un ordinateur portable avec du code et un téléphone avec l'application Facturo">
+      <div class="laptop">
+        <div class="screen">
+          <div class="term-bar"><i></i><i></i><i></i><span>maiva.ts</span></div>
+<pre class="code"><span class="k">const</span> maiva = {
+  web: [<span class="s">"WordPress"</span>, <span class="s">"React"</span>],
+  ia: [<span class="s">"Python"</span>, <span class="s">"API Claude"</span>],
+  ville: <span class="s">"Douala"</span>,
+  remote: <span class="n">true</span>,
+};
+
+<span class="k">await</span> maiva.<span class="n">build</span>(<span class="s">"votre projet"</span>);<span class="cursor"></span></pre>
         </div>
+        <div class="base"></div>
       </div>
+      <div class="phone"><img src="images/facturo-mobile.webp" width="600" height="1298" alt=""></div>
     </div>
   </div>
 </header>
@@ -275,19 +278,22 @@ footer { text-align: center; font: 12.5px var(--f-mono); color: var(--muted); }
 <div class="wrap">
 
   <div class="stats">
-    <div class="stat"><b class="grad">30 → 5 min</b><span>pour préparer une facture avec mon outil IA</span></div>
-    <div class="stat"><b class="grad">5 sites</b><span>WordPress &amp; Elementor livrés pour une agence web lyonnaise</span></div>
-    <div class="stat"><b class="grad">100 %</b><span>en télétravail depuis janvier 2025</span></div>
+    <div class="stat"><b class="grad">30 → 5 min</b><span>par facture avec mon outil IA</span></div>
+    <div class="stat"><b class="grad">5 sites</b><span>livrés pour une agence lyonnaise</span></div>
+    <div class="stat"><b class="grad">100 %</b><span>à distance depuis 2025</span></div>
   </div>
 
-  <section id="cas">
-    <div class="head">
-      <span class="tag">Facturo · étude de cas · en production</span>
-      <h2>Du ticket de pesée à la facture, en quelques secondes</h2>
-      <p>Dans une entreprise de logistique à Douala, chaque facture était saisie à la main à partir de tickets de pont-bascule en papier. J'ai conçu un outil web qui lit la photo de chaque ticket et prépare la facture automatiquement.</p>
-    </div>
+  <section id="projets">
+    <div class="head"><h2>Projets</h2></div>
 
-    <div class="pipe" aria-label="Exemple : photo du ticket, données extraites par l'IA, puis facture générée">
+    <article class="une" id="cas">
+      <div class="une-t">
+        <span class="st ok">En production</span>
+        <h3>Facturo</h3>
+        <p>Un outil web qui lit les photos de tickets de pesée et prépare la facture.</p>
+        <div class="chips"><span>Python</span><span>Flask</span><span>API Claude</span></div>
+      </div>
+      <div class="pipe" aria-label="Exemple : photo du ticket, données extraites par l'IA, puis facture générée">
       <div class="step">
         <div class="step-h"><span>1 · Photo du ticket</span></div>
         <div class="ticket">
@@ -324,42 +330,30 @@ footer { text-align: center; font: 12.5px var(--f-mono); color: var(--muted); }
         <div class="files"><span>.docx</span><span>.pdf</span></div>
       </div>
     </div>
-    <div class="shots">
+      <details>
+        <summary>Voir l'étude de cas</summary>
+        <div class="trio">
+          <div><h4>Problème</h4><p>Des dizaines de tickets papier recopiés à la main pour chaque facture.</p></div>
+          <div><h4>Solution</h4><p>L'IA lit les photos. L'outil applique les règles de chaque client, puis crée le Word et le PDF.</p></div>
+          <div><h4>Résultat</h4><p>Moins de 5 minutes par facture au lieu d'environ 30, relecture comprise.</p></div>
+        </div>
+        <div class="shots">
       <figure><a href="images/facturo-bureau.webp" target="_blank" rel="noopener"><img src="images/facturo-bureau.webp" width="1600" height="1000" loading="lazy" alt="Facturo sur ordinateur : tableau des tickets lus, avec une valeur signalée à vérifier"></a><figcaption>L'outil signale les valeurs peu lisibles à vérifier.</figcaption></figure>
       <figure><a href="images/facturo-mobile.webp" target="_blank" rel="noopener"><img src="images/facturo-mobile.webp" width="600" height="1298" loading="lazy" alt="Facturo sur téléphone : prise en photo des tickets"></a><figcaption>Sur téléphone</figcaption></figure>
       <figure><a href="images/facturo-mises-en-page.webp" target="_blank" rel="noopener"><img src="images/facturo-mises-en-page.webp" width="1100" height="1019" loading="lazy" alt="Les six mises en page de facture proposées par Facturo"></a><figcaption>Six mises en page de facture au choix</figcaption></figure>
     </div>
-    <p class="note">Données d'exemple : les noms des clients et les montants restent confidentiels.</p>
+        <p class="note">Données d'exemple : les clients et les montants restent confidentiels.</p>
+      </details>
+    </article>
 
-    <div class="trio">
-      <div><h3><span>Le</span> problème</h3><p>Des dizaines de tickets papier par facture, recopiés un à un : immatriculation, numéro, poids net, puis les calculs et le montant en lettres. Long, et une seule faute de frappe coûte cher.</p></div>
-      <div><h3><span>La</span> solution</h3><p>L'IA lit chaque photo, même sur des modèles de tickets différents. L'outil applique les règles de chaque client (numérotation, TVA, retenue) et génère le Word et le PDF sur le papier à en-tête.</p></div>
-      <div><h3><span>Le</span> résultat</h3><p>Une facture prend moins de 5 minutes au lieu d'environ 30, vérification comprise. Une personne relit toujours la facture avant l'envoi : l'outil assiste, il ne remplace pas.</p></div>
-    </div>
-    <div class="chips"><span>Python</span><span>Flask</span><span>API Claude (vision)</span><span>Sorties structurées</span><span>python-docx</span><span>ReportLab</span><span>PythonAnywhere</span></div>
-  </section>
-
-  <section id="projets">
-    <div class="head">
-      <span class="tag">projets</span>
-      <h2>Outils d'IA et sites web</h2>
-    </div>
-    <div class="grid3 cartes">
-      <article class="proj">
-        <figure class="cover"><img src="images/facturo-bureau.webp" width="1600" height="1000" loading="lazy" alt="Facturo : tableau des tickets de pesée lus par l'IA"></figure>
-        <span class="st ok">En production</span>
-        <h3>Facturo, l'outil de facturation</h3>
-        <p>Une application web qui lit les photos de tickets de pesée avec l'IA et génère les factures en Word et en PDF, sur ordinateur comme sur téléphone.</p>
-        <div class="chips"><span>Python</span><span>Flask</span><span>API Claude</span></div>
-        <a class="suite" href="#cas">Voir l'étude de cas →</a>
-      </article>
+    <div class="cartes">
       <article class="proj">
         <figure class="cover"><img src="images/assistant-beaute.webp" width="1200" height="750" loading="lazy" alt="Assistant IA de beauté : accueil, conversation et profil de peau"></figure>
         <span class="st ok">Démo en ligne</span>
         <h3>Assistant IA de beauté</h3>
-        <p>Un agent qui discute, analyse une photo du visage avec Claude, estime le type de peau, puis compose une routine bio adaptée au budget. Le bilan se télécharge en PDF.</p>
-        <div class="chips"><span>Python</span><span>LangGraph</span><span>API Claude</span><span>MySQL</span><span>Streamlit</span></div>
-        <div class="suites"><a class="suite" href="https://assistant-beaute.streamlit.app" target="_blank" rel="noopener">Essayer la démo →</a><a class="suite" href="https://github.com/tchuinang/assistant-beaute" target="_blank" rel="noopener">Voir le code sur GitHub →</a></div>
+        <p>Il analyse une photo, estime le type de peau et compose une routine selon le budget.</p>
+        <div class="chips"><span>Python</span><span>LangGraph</span><span>API Claude</span></div>
+        <div class="suites"><a class="suite" href="https://assistant-beaute.streamlit.app" target="_blank" rel="noopener">Essayer la démo →</a><a class="suite" href="https://github.com/tchuinang/assistant-beaute" target="_blank" rel="noopener">Voir le code →</a></div>
       </article>
       <article class="proj">
         <figure class="cover"><svg viewBox="0 0 480 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration : une maquette de site transformée en page responsive">
@@ -372,75 +366,60 @@ footer { text-align: center; font: 12.5px var(--f-mono); color: var(--muted); }
           <rect x="350" y="92" width="92" height="176" rx="14" fill="#16222c" stroke="#38e1f0" stroke-width="2"/><rect x="360" y="110" width="72" height="50" rx="5" fill="url(#g1)" opacity=".85"/><g fill="#2a3a46"><rect x="360" y="170" width="72" height="34" rx="5"/><rect x="360" y="212" width="72" height="34" rx="5"/></g>
         </svg></figure>
         <span class="st ok">5 sites livrés</span>
-        <h3>Sites pro pour une agence web lyonnaise</h3>
-        <p>Sites vitrines et professionnels sous WordPress et Elementor, à partir des maquettes de l'agence : pages responsives et SEO on-page.</p>
+        <h3>Sites pour une agence web lyonnaise</h3>
+        <p>Des sites vitrines responsives, d'après les maquettes de l'agence.</p>
         <div class="chips"><span>WordPress</span><span>Elementor</span><span>SEO</span></div>
       </article>
       <article class="proj">
         <figure class="cover"><img src="images/lonely-joaillerie.webp" width="1000" height="625" loading="lazy" alt="Page d'accueil du site Lonely Joaillerie"></figure>
         <span class="st wip">En cours</span>
         <h3>Lonely Joaillerie</h3>
-        <p>Le site d'une bijouterie sur WordPress.com : structure des pages, design et mise en valeur des produits.</p>
+        <p>Le site d'une bijouterie : pages, design et présentation des produits.</p>
         <div class="chips"><span>WordPress.com</span><span>Web design</span></div>
       </article>
       <article class="proj">
         <figure class="cover"><img src="images/moway.webp" width="1000" height="625" loading="lazy" alt="Boutique MOWAY : cartes produits avec commande sur WhatsApp"></figure>
         <span class="st wip">En cours</span>
         <h3>MOWAY</h3>
-        <p>Une boutique en ligne construite de zéro : page d'accueil, cartes produits et composants réutilisables typés.</p>
+        <p>Une boutique en ligne avec commande sur WhatsApp.</p>
         <div class="chips"><span>React</span><span>TypeScript</span><span>CSS</span></div>
       </article>
     </div>
   </section>
 
+  <section id="competences">
+    <div class="head"><h2>Compétences</h2></div>
+    <dl class="skills">
+      <div><dt>Sites web</dt><dd class="chips"><span>WordPress</span><span>Elementor</span><span>SEO</span><span>Core Web Vitals</span></dd></div>
+      <div><dt>Front-end</dt><dd class="chips"><span>JavaScript</span><span>TypeScript</span><span>React</span><span>HTML</span><span>CSS</span></dd></div>
+      <div><dt>IA et back-end</dt><dd class="chips"><span>Python</span><span>Flask</span><span>API Claude</span><span>Agents IA</span><span>API REST</span></dd></div>
+    </dl>
+  </section>
+
   <section id="parcours">
-    <div class="head">
-      <span class="tag">parcours</span>
-      <h2>Expériences</h2>
-    </div>
+    <div class="head"><h2>Parcours</h2></div>
     <div class="timeline">
       <div class="job">
         <div class="when">avr. 2025 → aujourd'hui</div>
-        <h3>Facturation &amp; automatisation par l'IA</h3>
-        <div class="where">Entreprise de logistique, Douala · temps partiel, hybride</div>
-        <ul>
-          <li>Préparation et vérification des factures clients à partir des bordereaux de pesée.</li>
-          <li>Conception et mise en production de l'outil de facturation automatisée par IA.</li>
-        </ul>
+        <h3>Facturation et automatisation par l'IA</h3>
+        <p>Entreprise de logistique, Douala · temps partiel, hybride</p>
       </div>
       <div class="job">
         <div class="when">janv. 2025 → aujourd'hui</div>
-        <h3>Développeur·se web WordPress &amp; SEO</h3>
-        <div class="where">Agence web, Lyon (France) · freelance, à distance</div>
-        <ul>
-          <li>Création de 5 sites vitrines et professionnels sous WordPress et Elementor.</li>
-          <li>Intégration de maquettes en pages responsives et optimisation SEO.</li>
-        </ul>
+        <h3>Développement web WordPress et SEO</h3>
+        <p>Agence web, Lyon (France) · freelance, à distance</p>
       </div>
       <div class="job">
         <div class="when">Formation</div>
-        <h3>Licence en informatique · Université de Douala</h3>
-        <div class="where">Puis autoformation : JavaScript, React, TypeScript, Python</div>
+        <h3>Licence en informatique, Université de Douala</h3>
+        <p>Puis autoformation : JavaScript, React, TypeScript, Python</p>
       </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="head">
-      <span class="tag">compétences</span>
-      <h2>Ma boîte à outils</h2>
-    </div>
-    <div class="skills">
-      <div class="skill"><h3>front-end</h3><div class="chips"><span>JavaScript</span><span>TypeScript</span><span>React</span><span>HTML</span><span>CSS</span></div></div>
-      <div class="skill"><h3>cms &amp; seo</h3><div class="chips"><span>WordPress</span><span>Elementor</span><span>Yoast / Rank Math</span><span>Core Web Vitals</span></div></div>
-      <div class="skill"><h3>ia &amp; back-end</h3><div class="chips"><span>Python</span><span>Flask</span><span>API Claude</span><span>Agents IA</span><span>API REST</span></div></div>
     </div>
   </section>
 
   <section class="contact" id="contact">
-    <span class="tag">contact</span>
     <h2>Un site à créer ou une tâche à <span class="grad">automatiser</span> ?</h2>
-    <p>Je recherche un poste à distance ou des missions freelance en développement web et IA.</p>
+    <p>Je cherche un poste à distance ou des missions freelance.</p>
     <div class="lines">
       <div class="line"><span class="lbl">e-mail</span><span class="val" id="mail">tchuinangmaiva@gmail.com</span><button class="copy" type="button" id="copy-mail">Copier</button></div>
       <div class="line"><span class="lbl">linkedin</span><a href="https://www.linkedin.com/in/maiva-tchuinang/" target="_blank" rel="noopener">linkedin.com/in/maiva-tchuinang</a></div>
@@ -453,68 +432,45 @@ footer { text-align: center; font: 12.5px var(--f-mono); color: var(--muted); }
 <script>
 // Traductions anglaises, indexées par le texte français affiché dans la page.
 const EN = {
-  "Étude de cas": "Case study", "Projets": "Projects", "Parcours": "Experience",
-  "Disponible en télétravail": "Available for remote work",
+  "Projets": "Projects", "Compétences": "Skills", "Parcours": "Experience",
+  "Disponible à distance": "Available remotely",
   'Maiva Tchuinang<br><span class="grad">Dev web &amp; IA</span>': 'Maiva Tchuinang<br><span class="grad">Web &amp; AI dev</span>',
-  "Je crée des <b>sites WordPress</b> et des <b>outils d'IA</b> qui font gagner des heures aux équipes. Basé·e à Douala, je travaille à distance pour une agence web lyonnaise.":
-    "I build <b>WordPress sites</b> and <b>AI tools</b> that save teams hours of work. Based in Douala, I work remotely for a web agency in Lyon, France.",
-  "Me contacter": "Get in touch", "Voir mon projet phare": "See my flagship project",
-  "Développeur·se web · Douala (UTC+1)": "Web developer · Douala (UTC+1)",
-  '<span class="p">$</span> statut': '<span class="p">$</span> status',
-  '<span class="c">→</span> à l\'écoute d\'un poste ou de missions freelance <span class="cursor"></span>': '<span class="c">→</span> open to a remote role or freelance missions <span class="cursor"></span>',
-  "pour préparer une facture avec mon outil IA": "to prepare one invoice with my AI tool",
-  "WordPress &amp; Elementor livrés pour une agence web lyonnaise": "WordPress &amp; Elementor sites delivered for a web agency in Lyon",
-  "en télétravail depuis janvier 2025": "fully remote since January 2025",
-  "Facturo · étude de cas · en production": "Facturo · case study · in production", "projets": "projects", "parcours": "experience", "compétences": "skills",
-  "Du ticket de pesée à la facture, en quelques secondes": "From weighbridge ticket to invoice, in seconds",
-  "Dans une entreprise de logistique à Douala, chaque facture était saisie à la main à partir de tickets de pont-bascule en papier. J'ai conçu un outil web qui lit la photo de chaque ticket et prépare la facture automatiquement.":
-    "At a logistics company in Douala, every invoice was typed by hand from paper weighbridge tickets. I built a web tool that reads a photo of each ticket and prepares the invoice automatically.",
+  "Je crée des <b>sites WordPress</b> et des <b>outils d'IA</b> qui font gagner du temps.": "I build <b>WordPress sites</b> and <b>AI tools</b> that save people time.",
+  "Voir mes projets": "See my projects", "Me contacter": "Get in touch", '"votre projet"': '"your project"',
+  "par facture avec mon outil IA": "per invoice with my AI tool",
+  "livrés pour une agence lyonnaise": "delivered for an agency in Lyon",
+  "à distance depuis 2025": "remote since 2025",
+  "En production": "In production", "Démo en ligne": "Live demo", "5 sites": "5 sites", "5 sites livrés": "5 sites delivered", "En cours": "In progress",
+  "Un outil web qui lit les photos de tickets de pesée et prépare la facture.": "A web tool that reads photos of weighbridge tickets and prepares the invoice.",
   "1 · Photo du ticket": "1 · Ticket photo", "2 · Lecture par l'IA": "2 · Read by AI", "3 · Facture générée": "3 · Invoice generated",
   "TICKET DE PESÉE": "WEIGHBRIDGE TICKET", "N°": "No.", "Camion": "Truck", "Brut": "Gross",
   'FACTURE <span>N° 2026-118</span>': 'INVOICE <span>No. 2026-118</span>',
-  "Données d'exemple : les noms des clients et les montants restent confidentiels.": "Example data: client names and amounts stay private.",
-  "<span>Le</span> problème": "<span>The</span> problem", "<span>La</span> solution": "<span>The</span> solution", "<span>Le</span> résultat": "<span>The</span> result",
-  "Des dizaines de tickets papier par facture, recopiés un à un : immatriculation, numéro, poids net, puis les calculs et le montant en lettres. Long, et une seule faute de frappe coûte cher.":
-    "Dozens of paper tickets per invoice, copied one by one: plate, ticket number, net weight, then the maths and the amount in words. Slow, and a single typo is costly.",
-  "L'IA lit chaque photo, même sur des modèles de tickets différents. L'outil applique les règles de chaque client (numérotation, TVA, retenue) et génère le Word et le PDF sur le papier à en-tête.":
-    "The AI reads each photo, even on different ticket layouts. The tool applies each client's rules (numbering, VAT, withholding) and generates the Word and PDF files on the company letterhead.",
-  "Une facture prend moins de 5 minutes au lieu d'environ 30, vérification comprise. Une personne relit toujours la facture avant l'envoi : l'outil assiste, il ne remplace pas.":
-    "An invoice now takes under 5 minutes instead of about 30, checks included. A person still reviews every invoice before it goes out: the tool assists, it doesn't replace.",
-  "API Claude (vision)": "Claude API (vision)", "Sorties structurées": "Structured outputs", "API Claude": "Claude API", "Agents IA": "AI agents", "API REST": "REST APIs",
+  "Voir l'étude de cas": "Read the case study", "Problème": "Problem", "Résultat": "Result",
+  "Des dizaines de tickets papier recopiés à la main pour chaque facture.": "Dozens of paper tickets copied by hand for every invoice.",
+  "L'IA lit les photos. L'outil applique les règles de chaque client, puis crée le Word et le PDF.": "The AI reads the photos. The tool applies each client's rules, then creates the Word and PDF files.",
+  "Moins de 5 minutes par facture au lieu d'environ 30, relecture comprise.": "Under 5 minutes per invoice instead of about 30, review included.",
   "L'outil signale les valeurs peu lisibles à vérifier.": "The tool flags hard-to-read values for review.",
   "Sur téléphone": "On a phone", "Six mises en page de facture au choix": "Six invoice layouts to choose from",
-  "Outils d'IA et sites web": "AI tools and websites",
-  "En production": "In production", "Démo en ligne": "Live demo",
-  "Facturo, l'outil de facturation": "Facturo, the invoicing tool",
-  "Une application web qui lit les photos de tickets de pesée avec l'IA et génère les factures en Word et en PDF, sur ordinateur comme sur téléphone.": "A web app that reads photos of weighbridge tickets with AI and generates invoices in Word and PDF, on desktop and on phones.",
-  "Voir l'étude de cas →": "Read the case study →",
+  "Données d'exemple : les clients et les montants restent confidentiels.": "Example data: clients and amounts stay private.",
   "Assistant IA de beauté": "AI beauty assistant",
-  "Un agent qui discute, analyse une photo du visage avec Claude, estime le type de peau, puis compose une routine bio adaptée au budget. Le bilan se télécharge en PDF.": "An agent that chats, analyses a face photo with Claude, estimates the skin type, then builds an organic routine that fits the budget. The report can be downloaded as a PDF.",
-  "Essayer la démo →": "Try the demo →", "Voir le code sur GitHub →": "See the code on GitHub →",
-  "5 sites livrés": "5 sites delivered", "En cours": "In progress",
-  "Sites pro pour une agence web lyonnaise": "Business sites for a web agency in Lyon",
-  "Sites vitrines et professionnels sous WordPress et Elementor, à partir des maquettes de l'agence : pages responsives et SEO on-page.":
-    "Brochure and business sites on WordPress and Elementor, built from the agency's mock-ups: responsive pages and on-page SEO.",
-  "Le site d'une bijouterie sur WordPress.com : structure des pages, design et mise en valeur des produits.": "A jewellery shop website on WordPress.com: page structure, visual design and product presentation.",
-  "Une boutique en ligne construite de zéro : page d'accueil, cartes produits et composants réutilisables typés.": "An online shop built from scratch: home page, product cards and reusable, typed components.",
-  "Expériences": "Experience",
+  "Il analyse une photo, estime le type de peau et compose une routine selon le budget.": "It analyses a photo, estimates the skin type and builds a routine that fits the budget.",
+  "Essayer la démo →": "Try the demo →", "Voir le code →": "See the code →",
+  "Sites pour une agence web lyonnaise": "Websites for an agency in Lyon",
+  "Des sites vitrines responsives, d'après les maquettes de l'agence.": "Responsive business sites, built from the agency's mock-ups.",
+  "Le site d'une bijouterie : pages, design et présentation des produits.": "A jewellery shop website: pages, design and product presentation.",
+  "Une boutique en ligne avec commande sur WhatsApp.": "An online shop with ordering on WhatsApp.",
+  "Sites web": "Websites", "IA et back-end": "AI and back end", "Front-end": "Front end",
+  "API Claude": "Claude API", "Agents IA": "AI agents", "API REST": "REST APIs",
   "avr. 2025 → aujourd'hui": "Apr 2025 → present", "janv. 2025 → aujourd'hui": "Jan 2025 → present", "Formation": "Education",
-  "Facturation &amp; automatisation par l'IA": "Billing &amp; AI automation",
+  "Facturation et automatisation par l'IA": "Billing and AI automation",
   "Entreprise de logistique, Douala · temps partiel, hybride": "Logistics company, Douala · part-time, hybrid",
-  "Préparation et vérification des factures clients à partir des bordereaux de pesée.": "Prepared and checked client invoices from weighbridge slips.",
-  "Conception et mise en production de l'outil de facturation automatisée par IA.": "Designed and shipped the AI-powered invoicing tool.",
-  "Développeur·se web WordPress &amp; SEO": "WordPress &amp; SEO web developer",
+  "Développement web WordPress et SEO": "WordPress and SEO web development",
   "Agence web, Lyon (France) · freelance, à distance": "Web agency, Lyon (France) · freelance, remote",
-  "Création de 5 sites vitrines et professionnels sous WordPress et Elementor.": "Built 5 brochure and business sites on WordPress and Elementor.",
-  "Intégration de maquettes en pages responsives et optimisation SEO.": "Turned mock-ups into responsive pages and optimised them for SEO.",
-  "Licence en informatique · Université de Douala": "Bachelor's degree in computer science · University of Douala",
+  "Licence en informatique, Université de Douala": "Bachelor's degree in computer science, University of Douala",
   "Puis autoformation : JavaScript, React, TypeScript, Python": "Then self-taught: JavaScript, React, TypeScript, Python",
-  "Ma boîte à outils": "My toolbox", "ia &amp; back-end": "ai &amp; back-end",
   'Un site à créer ou une tâche à <span class="grad">automatiser</span> ?': 'A site to build or a task to <span class="grad">automate</span>?',
-  "Je recherche un poste à distance ou des missions freelance en développement web et IA.":
-    "I'm looking for a remote role or freelance missions in web development and AI.",
-  "e-mail": "email", "Copier": "Copy",
-  "© 2026 Maiva Tchuinang · Douala, Cameroun": "© 2026 Maiva Tchuinang · Douala, Cameroon"
+  "Je cherche un poste à distance ou des missions freelance.": "I'm looking for a remote role or freelance work.",
+  "e-mail": "email", "Copier": "Copy"
 };
 // Visuel du header : réseau de nœuds (IA) et balises de code (web) qui dérivent lentement.
 (function () {
